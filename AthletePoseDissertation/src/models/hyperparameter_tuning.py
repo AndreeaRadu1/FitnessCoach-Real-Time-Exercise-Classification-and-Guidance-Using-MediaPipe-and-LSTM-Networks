@@ -4,7 +4,7 @@ import torch.optim as optim
 from torch.utils.data import DataLoader
 import optuna
 from lstm_classifier import LSTMClassifier
-from train_lstm import SequenceDataset, train_epoch, eval_epoch
+from tarin_lstm_withLROptimizer import SequenceDataset, train_epoch, eval_epoch
 
 # Load datasets
 train_ds = SequenceDataset(tensor_path='data/processed/train.pt')
@@ -15,7 +15,7 @@ def objective(trial):
     hidden_dim = trial.suggest_int("hidden_dim", 32, 512, step=32)
     num_layers = 2 
     # num_layers = trial.suggest_int("num_layers", 1, 3)
-    dropout = trial.suggest_float("dropout", 0.0, 0.5)
+    dropout = trial.suggest_float("dropout", 0.0, 0.6)
     lr = trial.suggest_loguniform("lr", 1e-4, 1e-2)
     bidirectional = trial.suggest_categorical("bidirectional", [True, False])
     use_batchnorm = trial.suggest_categorical("use_batchnorm", [True, False])

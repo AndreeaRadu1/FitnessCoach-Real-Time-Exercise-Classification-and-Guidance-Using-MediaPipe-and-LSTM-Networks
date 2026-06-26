@@ -12,7 +12,8 @@ def generate_features(video_path, output_path, resize=(640, 360), target_frames=
     pre = VideoPreprocessing(
         resize=resize, 
         normalize=False,
-        target_frames = target_frames
+        target_frames = target_frames,
+        blur_threshold = 20
     )
     frames, fps = pre.extract_frames(video_path)
 
